@@ -1,0 +1,60 @@
+# Stream Protocol file for linac.py
+
+Terminator = CR LF;
+InTerminator = CR LF;
+ReplyTimeout = 10000;
+ReadTimeout = 10000;
+
+getOn
+{
+  out "BEAM?";
+  in "%d";
+}
+
+setOn
+{
+  out "BEAM %s";
+  @init
+  {
+   getOn;
+  }
+}
+
+getInfo
+{
+  out "*IDN?";
+  in "%#s";
+}
+
+setHCORR
+{
+  out "HCORR %d";
+}
+
+setVCORR
+{
+  out "VCORR %d";
+}
+
+
+getLeft
+{
+  out "BUTTONS?";
+  in "%f,%*f,%*f,%*f";
+  #in "%(\$1:A)f,%(\$1:B)f,%(\$1:C)f,%(\$1:D)f";
+}
+
+getRight
+{
+  in "%*f,%f,%*f,%*f";
+}
+
+getBottom
+{
+  in "%*f,%*f,%f,%*f";
+}
+
+getTop 
+{
+  in "%*f,%*f,%*f,%f";
+}
