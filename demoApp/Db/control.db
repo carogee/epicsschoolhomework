@@ -1,0 +1,134 @@
+#control
+####PID Control
+record(ao, "LI:XSetpoint")
+{
+    field(DESC, "BeamPosX Setpoint")
+    field(EGU, "counts")
+    field(HOPR, "1")
+    field(LOPR, "0")
+    field(DRVL, "0")
+    field(DRVH, "1")
+    field(HIHI, "1")
+    field(HIGH, "1")
+    field(LOW , "0")
+    field(LOLO, "0")
+    field(PREC, "4")
+    field(DOL,  "0")
+    field(PINI, "YES")
+}
+
+
+# Beam position error
+# A - current position
+# B - setpoint
+record(calc, "LI:XError")
+{
+    field(DESC, "X Pos Error")
+    field(SCAN, ".5 second")
+    field(INPA, "LI:XPos")
+    field(INPB, "LI:XSetpoint MS")
+    field(CALC, "A-B")
+    field(PREC, "1")
+    field(FLNK, "LI:XIntegral")
+}
+
+# Integrate error (A) but assert that
+# it stays within limits (C)
+record(calc, "LI:XIntegral")
+{
+    field(DESC, "Integrate Error for PID")
+    field(PREC, "4")
+    field(INPA, "LI:XError PP MS")
+    field(INPB, "LI:XIntegral")
+    field(INPC, ".2")
+    field(CALC, "(B+A>C)?C:(B+A<-C)?(-C):(B+A)")
+    field(FLNK, "LI:XPID")
+}
+
+# Every second, calculate new heater voltage via PID (PI)
+# A - error
+# B - error integral
+record(calc, "LI:XPID")
+{
+    field(DESC, "X Pos PID")
+    field(PREC, "4")
+    #field(INPA, "10.0")
+    field(INPA, "LI:XError MS")
+    #field(INPC, "5.0")
+    field(INPB, "LI:XIntegral MS")
+    field(CALC, "A+B")
+}
+
+# Patch tank.db:
+record(ao, "LI:HCORR")
+{
+    field(DOL, "LI:XPID MS")
+    field(OMSL,"closed_loop")
+}
+
+####PID Control
+record(ao, "LI:YSetpoint")
+{
+    field(DESC, "BeamPosY Setpoint")
+    field(EGU, "counts")
+    field(HOPR, "1")
+    field(LOPR, "0")
+    field(DRVL, "0")
+    field(DRVH, "1")
+    field(HIHI, "1")
+    field(HIGH, "1")
+    field(LOW , "0")
+    field(LOLO, "0")
+    field(PREC, "2")
+    field(DOL,  "0")
+    field(PINI, "YES")
+}
+
+# Beam position error
+# A - current position
+# B - setpoint
+record(calc, "LI:YError")
+{
+    field(DESC, "Y Pos Error")
+    field(SCAN, ".5 second")
+    field(INPA, "LI:YPos")
+    field(INPB, "LI:YSetpoint MS")
+    field(CALC, "A-B")
+    field(PREC, "1")
+    field(FLNK, "LI:YIntegral")
+}
+
+
+# Integrate error (A) but assert that
+# it stays within limits (C)
+record(calc, "LI:YIntegral")
+{
+    field(DESC, "Integrate Error for PID")
+    field(PREC, "4")
+    field(INPA, "LI:YError PP MS")
+    field(INPB, "LI:YIntegral")
+    field(INPC, ".2")
+    field(CALC, "(B+A>C)?C:(B+A<-C)?(-C):(B+A)")
+    field(FLNK, "LI:YPID")
+}
+
+# Every second, calculate new heater voltage via PID (PI)
+# A - error
+# B - error integral
+record(calc, "LI:YPID")
+{
+    field(DESC, "Y Pos PID")
+    field(PREC, "4")
+    #field(INPA, "10.0")
+    field(INPA, "LI:YError MS")
+    #field(INPC, "5.0")
+    field(INPB, "LI:YIntegral MS")
+    field(CALC, "A+B")
+}
+
+# Patch si_stream.db:
+record(ao, "LI:YCORR")
+{
+    field(DOL, "LI:YPID MS")
+    field(OMSL,"closed_loop")
+}

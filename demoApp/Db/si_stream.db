@@ -30,6 +30,8 @@ record(ao, "LI:HCORR")
 {
   field(DTYP, "stream")
   field(OUT,  "@si.proto setHCORR LI")
+  field(DOL, "LI:XPID MS")
+  field(OMSL, "closed_loop")
   field(SCAN, ".1 second")
   field(EGU, "A")
   field(PREC, "4")
@@ -41,48 +43,44 @@ record(ao, "LI:VCORR")
 {
   field(DTYP, "stream")
   field(OUT,  "@si.proto setVCORR LI")
-  field(SCAN, "5 second")
   field(EGU, "A")
+  field(DOL, "LI:YPID MS")
+  field(OMSL, "closed_loop")
+  field(SCAN, ".1 second")
   field(PREC, "4")
   field(DRVL, "-10")
   field(DRVH, "10")
 }
 
+record(bo, "LI:GetButtons")
+{
+  field(SCAN, ".1 second")
+  field(DTYP, "stream")
+  field(OUT, "@si.proto getButtons LI")
+}
 
 record(ai, "LI:Left")
 {
-  field(DTYP, "stream")
-  field(INP, "@si.proto getLeft LI")
-  field(SCAN, ".1 second")
   field(EGU, "counts")
-  #field(DOL, "0")
+  field(PREC, "4")
 }
 
 record(ai, "LI:Right")
 {
-  field(DTYP, "stream")
-  field(INP, "@si.proto getRight LI")
-  field(SCAN, "I/O Intr")
   field(EGU, "counts")
-  #field(PREC, "2")
+  field(PREC, "4")
 }
 
 record(ai, "LI:Bottom")
 {
-  field(DTYP, "stream")
-  field(INP, "@si.proto getBottom LI")
-  field(SCAN, "I/O Intr")
   field(EGU, "counts")
-  #field(PREC, "2")
+  field(PREC, "4")
 }
 
 record(ai, "LI:Top")
 {
-  field(DTYP, "stream")
-  field(INP, "@si.proto getTop LI")
-  field(SCAN, "I/O Intr")
   field(EGU, "counts")
-  #field(PREC, "2")
+  field(PREC, "4")
 }
 
 record(calc, "LI:XPos")
@@ -91,7 +89,7 @@ record(calc, "LI:XPos")
   field(INPB, "LI:Right CP MS")
   field(CALC, "(B-A)/(B+A)")
   field(EGU,  "counts")
-  field(PREC, "2")
+  field(PREC, "4")
 }
 
 record(calc, "LI:YPos")
@@ -100,7 +98,7 @@ record(calc, "LI:YPos")
   field(INPB, "LI:Top CP MS")
   field(CALC, "(B-A)/(B+A)")
   field(EGU,  "counts")
-  field(PREC, "2")
+  field(PREC, "4")
 }
 
 record(calc, "LI:BeamInt")
@@ -111,16 +109,8 @@ record(calc, "LI:BeamInt")
   field(INPD, "LI:Right CP MS")
   field(CALC, "(A+B+C+D)/4")
   field(EGU,  "counts")
-  field(PREC, "2")
+  field(PREC, "4")
 }
-
-#record(calc, "LI:MaxX")
-#{
-#  field(INPA, "LI:XPos CP MS")
-#  field(INPB, "LI:XPos CP MS")
-#  field(CALC, "A>B?A:B")
-#  field(EGU, "counts")
-#}
 
 record(compress, "LI:BufAvgX")
 {
@@ -129,7 +119,7 @@ record(compress, "LI:BufAvgX")
   field(NSAM, "600")
   field(SCAN, ".1 second")
   field(FLNK, "LI:AvgX")
-  field(PREC, "2")
+  field(PREC, "4")
 }
 
 record(compress, "LI:AvgX")
@@ -138,7 +128,7 @@ record(compress, "LI:AvgX")
   field(INP, "LI:BufAvgX")
   field(ALG, "N to 1 Average")
   field(N, "600")
-  field(PREC, "2")
+  field(PREC, "4")
 }
 
 record(compress, "LI:BufMaxX")
@@ -148,7 +138,7 @@ record(compress, "LI:BufMaxX")
   field(NSAM, "600")
   field(SCAN, ".1 second")
   field(FLNK, "LI:MaxX")
-  field(PREC, "2")
+  field(PREC, "4")
 }
 
 record(compress, "LI:MaxX")
@@ -157,7 +147,7 @@ record(compress, "LI:MaxX")
   field(INP, "LI:BufMaxX")
   field(ALG, "N to 1 High Value")
   field(N, "600")
-  field(PREC, "2")
+  field(PREC, "4")
 }
 
 record(compress, "LI:BufMinX")
@@ -167,7 +157,7 @@ record(compress, "LI:BufMinX")
   field(NSAM, "600")
   field(SCAN, ".1 second")
   field(FLNK, "LI:MinX")
-  field(PREC, "2")
+  field(PREC, "4")
 }
 
 record(compress, "LI:MinX")
@@ -176,7 +166,7 @@ record(compress, "LI:MinX")
   field(INP, "LI:BufMinX")
   field(ALG, "N to 1 Low Value")
   field(N, "600")
-  field(PREC, "2")
+  field(PREC, "4")
 }
 
 record(compress, "LI:BufAvgY")
@@ -186,7 +176,7 @@ record(compress, "LI:BufAvgY")
   field(NSAM, "600")
   field(SCAN, ".1 second")
   field(FLNK, "LI:AvgY")
-  field(PREC, "2")
+  field(PREC, "4")
 }
 
 record(compress, "LI:AvgY")
@@ -195,7 +185,7 @@ record(compress, "LI:AvgY")
   field(INP, "LI:BufAvgY")
   field(ALG, "N to 1 Average")
   field(N, "600")
-  field(PREC, "2")
+  field(PREC, "4")
 }
 
 
@@ -206,7 +196,7 @@ record(compress, "LI:BufMaxY")
   field(NSAM, "600")
   field(SCAN, ".1 second")
   field(FLNK, "LI:MaxY")
-  field(PREC, "2")
+  field(PREC, "4")
 }
 
 record(compress, "LI:MaxY")
@@ -215,7 +205,7 @@ record(compress, "LI:MaxY")
   field(INP, "LI:BufMaxY")
   field(ALG, "N to 1 High Value")
   field(N, "600")
-  field(PREC, "2")
+  field(PREC, "4")
 }
 
 record(compress, "LI:BufMinY")
@@ -225,7 +215,7 @@ record(compress, "LI:BufMinY")
   field(NSAM, "600")
   field(SCAN, ".1 second")
   field(FLNK, "LI:MinY")
-  field(PREC, "2")
+  field(PREC, "4")
 }
 
 record(compress, "LI:MinY")
@@ -234,10 +224,31 @@ record(compress, "LI:MinY")
   field(INP, "LI:BufMinY")
   field(ALG, "N to 1 Low Value")
   field(N, "600")
-  field(PREC, "2")
+  field(PREC, "4")
 }
 
 ####PID Control
+
+record(bo, "LI:EnPID")
+{
+  field(ZNAM, "Disable")
+  field(ONAM, "Enable")
+  field(VAL, "0")
+  field(PINI, "YES")
+  field(FLNK, "LI:PIDFanout")
+}
+
+record(dfanout, "LI:PIDFanout")
+{
+  field(DOL, "LI:EnPID")
+  field(SELM, "All")
+  field(OUTA, "LI:HCORR.OMSL")
+  field(OUTB, "LI:VCORR.OMSL")
+  field(OMSL, "closed_loop")
+}
+
+
+
 record(ao, "LI:XSetpoint")
 {
     field(DESC, "BeamPosX Setpoint")
@@ -250,7 +261,7 @@ record(ao, "LI:XSetpoint")
     field(HIGH, "1")
     field(LOW , "0")
     field(LOLO, "0")
-    field(PREC, "2")
+    field(PREC, "4")
     field(DOL,  "0")
     field(PINI, "YES")
 }
@@ -261,11 +272,11 @@ record(ao, "LI:XSetpoint")
 record(calc, "LI:XError")
 {
     field(DESC, "X Pos Error")
-    field(SCAN, ".5 second")
+    field(SCAN, ".1 second")
     field(INPA, "LI:XPos")
     field(INPB, "LI:XSetpoint MS")
-    field(CALC, "A-B")
-    field(PREC, "1")
+    field(CALC, "B-A")
+    field(PREC, "4")
     field(FLNK, "LI:XIntegral")
 }
 
@@ -274,13 +285,19 @@ record(calc, "LI:XError")
 record(calc, "LI:XIntegral")
 {
     field(DESC, "Integrate Error for PID")
-    field(PREC, "3")
-    field(INPA, "LI:XError PP MS")
+    field(PINI, "YES")
+    field(VAL, "0")
+    field(DISV, "0")
+    field(PREC, "4")
+    field(INPA, "LI:XError MS")
     field(INPB, "LI:XIntegral")
-    field(INPC, ".2")
+    field(INPC, "5")
     field(CALC, "(B+A>C)?C:(B+A<-C)?(-C):(B+A)")
     field(FLNK, "LI:XPID")
+    field(SDIS, "LI:EnPID")
 }
+
+
 
 # Every second, calculate new heater voltage via PID (PI)
 # A - error
@@ -288,24 +305,14 @@ record(calc, "LI:XIntegral")
 record(calc, "LI:XPID")
 {
     field(DESC, "X Pos PID")
-    field(PREC, "3")
-    #field(INPA, "10.0")
+    field(PREC, "4")
     field(INPA, "LI:XError MS")
-    #field(INPC, "5.0")
     field(INPB, "LI:XIntegral MS")
-    field(CALC, "A+B")
+    field(INPC, "2.2")
+    field(CALC, "(C*B)")
 }
 
 
-# Patch tank.db:
-#record(ao, "LI:XPosCorr")
-#{
-#    field(DOL, "LI:XPID MS")
-#    field(OMSL,"closed_loop")
-#}
-
-
-####PID Control
 record(ao, "LI:YSetpoint")
 {
     field(DESC, "BeamPosY Setpoint")
@@ -318,10 +325,11 @@ record(ao, "LI:YSetpoint")
     field(HIGH, "1")
     field(LOW , "0")
     field(LOLO, "0")
-    field(PREC, "2")
+    field(PREC, "4")
     field(DOL,  "0")
     field(PINI, "YES")
 }
+
 
 # Beam position error
 # A - current position
@@ -329,29 +337,30 @@ record(ao, "LI:YSetpoint")
 record(calc, "LI:YError")
 {
     field(DESC, "Y Pos Error")
-    field(SCAN, ".5 second")
+    field(SCAN, ".1 second")
     field(INPA, "LI:YPos")
     field(INPB, "LI:YSetpoint MS")
     field(CALC, "A-B")
-    field(PREC, "1")
+    field(PREC, "4")
     field(FLNK, "LI:YIntegral")
 }
-
 
 # Integrate error (A) but assert that
 # it stays within limits (C)
 record(calc, "LI:YIntegral")
 {
     field(DESC, "Integrate Error for PID")
-    field(PREC, "3")
-    field(INPA, "LI:YError PP MS")
+    field(PINI, "YES")
+    field(VAL, "0")
+    field(DISV, "0")
+    field(PREC, "4")
+    field(INPA, "LI:YError MS")
     field(INPB, "LI:YIntegral")
-    field(INPC, ".2")
+    field(INPC, "5")
     field(CALC, "(B+A>C)?C:(B+A<-C)?(-C):(B+A)")
     field(FLNK, "LI:YPID")
+    field(SDIS, "LI:EnPID")
 }
-
-
 
 # Every second, calculate new heater voltage via PID (PI)
 # A - error
@@ -359,10 +368,9 @@ record(calc, "LI:YIntegral")
 record(calc, "LI:YPID")
 {
     field(DESC, "Y Pos PID")
-    field(PREC, "3")
-    #field(INPA, "10.0")
+    field(PREC, "4")
     field(INPA, "LI:YError MS")
-    #field(INPC, "5.0")
     field(INPB, "LI:YIntegral MS")
-    field(CALC, "A+B")
+    field(INPC, "2.2")
+    field(CALC, "(C*B)")
 }
