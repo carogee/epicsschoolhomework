@@ -347,25 +347,19 @@
   <widget type="textupdate" version="2.0.0">
     <name>Text Update_16</name>
     <pv_name>LI:XIntegral</pv_name>
-    <x>630</x>
+    <x>716</x>
     <y>598</y>
   </widget>
   <widget type="textupdate" version="2.0.0">
     <name>Text Update_18</name>
     <pv_name>LI:XError</pv_name>
-    <x>630</x>
+    <x>716</x>
     <y>570</y>
-  </widget>
-  <widget type="textupdate" version="2.0.0">
-    <name>Text Update_19</name>
-    <pv_name>LI:XPosCorr</pv_name>
-    <x>630</x>
-    <y>629</y>
   </widget>
   <widget type="textupdate" version="2.0.0">
     <name>Text Update_20</name>
     <pv_name>LI:XSetpoint</pv_name>
-    <x>630</x>
+    <x>716</x>
     <y>544</y>
   </widget>
   <widget type="label" version="2.0.0">
@@ -388,68 +382,56 @@
   <widget type="label" version="2.0.0">
     <name>Label_12</name>
     <text>Set Point:</text>
-    <x>510</x>
+    <x>596</x>
     <y>540</y>
   </widget>
   <widget type="label" version="2.0.0">
     <name>Label_13</name>
     <text>Error</text>
-    <x>510</x>
+    <x>596</x>
     <y>570</y>
   </widget>
   <widget type="label" version="2.0.0">
     <name>Label_14</name>
     <text>Integral</text>
-    <x>510</x>
+    <x>596</x>
     <y>596</y>
-  </widget>
-  <widget type="label" version="2.0.0">
-    <name>Label_16</name>
-    <text>Position Corr</text>
-    <x>509</x>
-    <y>626</y>
   </widget>
   <widget type="label" version="2.0.0">
     <name>Label_17</name>
     <text>X</text>
-    <x>630</x>
+    <x>716</x>
     <y>520</y>
     <horizontal_alignment>1</horizontal_alignment>
   </widget>
   <widget type="label" version="2.0.0">
     <name>Label_18</name>
     <text>Y</text>
-    <x>803</x>
+    <x>889</x>
     <y>520</y>
     <horizontal_alignment>1</horizontal_alignment>
   </widget>
   <widget type="textupdate" version="2.0.0">
     <name>Text Update_21</name>
     <pv_name>LI:YIntegral</pv_name>
-    <x>804</x>
+    <x>890</x>
     <y>598</y>
   </widget>
   <widget type="textupdate" version="2.0.0">
     <name>Text Update_23</name>
     <pv_name>LI:YError</pv_name>
-    <x>804</x>
+    <x>890</x>
     <y>568</y>
-  </widget>
-  <widget type="textupdate" version="2.0.0">
-    <name>Text Update_24</name>
-    <pv_name>LI:YPosCorr</pv_name>
-    <x>804</x>
-    <y>632</y>
   </widget>
   <widget type="textupdate" version="2.0.0">
     <name>Text Update_25</name>
     <pv_name>LI:YSetpoint</pv_name>
-    <x>804</x>
+    <x>890</x>
     <y>542</y>
   </widget>
   <widget type="textentry" version="3.0.0">
     <name>Text Entry_3</name>
-    <pv_name>LI:XIntegral.INPC</pv_name>
+    <pv_name>LI:XPID.C</pv_name>
     <x>220</x>
     <y>30</y>
   </widget>
@@ -458,5 +440,111 @@
     <pv_name>LI:YIntegral.INPC</pv_name>
     <x>220</x>
     <y>60</y>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>Text Update_22</name>
+    <pv_name>LI:XPID</pv_name>
+    <x>715</x>
+    <y>626</y>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Label_15</name>
+    <text>PID</text>
+    <x>599</x>
+    <y>620</y>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>Text Update_26</name>
+    <pv_name>LI:YPID</pv_name>
+    <x>890</x>
+    <y>624</y>
+  </widget>
+  <widget type="stripchart" version="2.1.0">
+    <name>Strip Chart_1</name>
+    <x>1010</x>
+    <y>243</y>
+    <width>370</width>
+    <height>256</height>
+    <y_axes>
+      <y_axis>
+        <title>Y</title>
+        <autoscale>true</autoscale>
+        <log_scale>false</log_scale>
+        <minimum>0.0</minimum>
+        <maximum>100.0</maximum>
+        <show_grid>false</show_grid>
+        <visible>true</visible>
+        <color>
+          <color name="Text" red="0" green="0" blue="0">
+          </color>
+        </color>
+      </y_axis>
+    </y_axes>
+    <traces>
+      <trace>
+        <name>$(traces[0].y_pv)</name>
+        <y_pv>LI:HCORR</y_pv>
+        <axis>XPos</axis>
+        <trace_type>2</trace_type>
+        <color>
+          <color red="0" green="0" blue="255">
+          </color>
+        </color>
+        <line_width>2</line_width>
+        <point_type>0</point_type>
+        <point_size>10</point_size>
+        <visible>true</visible>
+      </trace>
+      <trace>
+        <name>$(traces[1].y_pv)</name>
+        <y_pv>LI:VCORR</y_pv>
+        <axis>0</axis>
+        <trace_type>2</trace_type>
+        <color>
+          <color red="255" green="0" blue="0">
+          </color>
+        </color>
+        <line_width>2</line_width>
+        <point_type>0</point_type>
+        <point_size>10</point_size>
+        <visible>true</visible>
+      </trace>
+    </traces>
+  </widget>
+  <widget type="bool_button" version="2.0.0">
+    <name>Boolean Button_1</name>
+    <pv_name>LI:EnPID</pv_name>
+    <x>480</x>
+    <y>580</y>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Label_19</name>
+    <text>Limit</text>
+    <x>340</x>
+    <y>10</y>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Label_20</name>
+    <text>Gain</text>
+    <x>220</x>
+    <y>9</y>
+  </widget>
+  <widget type="textentry" version="3.0.0">
+    <name>Text Entry_2</name>
+    <pv_name>LI:YIntegral.C</pv_name>
+    <x>340</x>
+    <y>60</y>
+  </widget>
+  <widget type="textentry" version="3.0.0">
+    <name>Text Entry_5</name>
+    <pv_name>LI:XIntegral.C</pv_name>
+    <x>341</x>
+    <y>31</y>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Label_21</name>
+    <text>Current</text>
+    <x>100</x>
+    <y>7</y>
   </widget>
 </display>

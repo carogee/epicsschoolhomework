@@ -28,33 +28,32 @@ getInfo
 
 setHCORR
 {
-  out "HCORR %d";
+  out "HCORR %.4f";
 }
 
 setVCORR
 {
-  out "VCORR %d";
+  out "VCORR %.4f";
 }
 
 
-getLeft
+getButtons
 {
   out "BUTTONS?";
-  in "%f,%*f,%*f,%*f";
-  #in "%(\$1:A)f,%(\$1:B)f,%(\$1:C)f,%(\$1:D)f";
+  in "%(LI:Left)f,%(LI:Right)f,%(LI:Top)f,%(LI:Bottom)f";
 }
 
-getRight
-{
-  in "%*f,%f,%*f,%*f";
-}
-
-getBottom
-{
-  in "%*f,%*f,%f,%*f";
-}
-
-getTop 
-{
-  in "%*f,%*f,%*f,%f";
-}
+# getRight
+# {
+#   in "%*f,%f,%*f,%*f";
+# }
+# 
+# getBottom
+# {
+#   in "%*f,%*f,%f,%*f";
+# }
+# 
+# getTop 
+# {
+#   in "%*f,%*f,%*f,%f";
+# }
